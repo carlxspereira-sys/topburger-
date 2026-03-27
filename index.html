@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TopBurger Nordestino</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin:0;
+  padding:0;
+  background:#fff5f5;
+}
+header {
+  background:#e53935;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+.cardapio {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:15px;
+}
+.card {
+  background:#fff;
+  border-radius:12px;
+  margin:10px;
+  padding:10px;
+  width:160px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  text-align:center;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow:0 6px 12px rgba(0,0,0,0.3);
+}
+.card img {
+  width:100%;
+  border-radius:12px;
+  height:120px;
+  object-fit:cover;
+}
+.card h3 {
+  margin:5px 0 3px 0;
+  font-size:16px;
+  color:#e53935;
+}
+.card p {
+  margin:0;
+  font-weight:bold;
+}
+.card button {
+  margin-top:8px;
+  background:#e53935;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:5px;
+  cursor:pointer;
+  transition: 0.3s;
+}
+.card button:hover {
+  background:#d32f2f;
+  transform: scale(1.05);
+}
+.cart {
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  background:rgba(255,255,255,0.95);
+  width:90%;
+  max-width:350px;
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:bold;
+  z-index:999;
+}
+.cart button {
+  background:#e53935;
+  color:#fff;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.cart button:hover { background:#d32f2f; transform: scale(1.05); }
+#checkout {
+  display:none;
+  padding:15px;
+  background:#fff;
+  margin:15px;
+  border-radius:12px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+#checkout input {
+  width:100%;
+  padding:8px;
+  margin:5px 0 15px 0;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+#checkout button {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#e53935;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+#checkout button:hover { background:#d32f2f; transform:scale(1.03); }
+h2 { color:#e53935; margin-top:0; }
+ul { padding-left:20px; }
+li { display:flex; justify-content:space-between; margin-bottom:5px; }
+li button { background:#d32f2f; border:none; color:#fff; border-radius:5px; padding:2px 6px; cursor:pointer; transition:0.3s; }
+li button:hover { background:#b71c1c; }
+</style>
+</head>
+<body>
+
+<header>🍔 TopBurger Nordestino</header>
+
+<div class="cardapio">
+  <!-- Hambúrgueres -->
+  <div class="card" data-nome="X-Tudo Nordestino" data-preco="25.00">
+    <img src="https://i.imgur.com/4q4Nf3Q.png" alt="X-Tudo Nordestino">
+    <h3>X-Tudo Nordestino</h3>
+    <p>R$25,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <div class="card" data-nome="X-Bacon Sertanejo" data-preco="28.00">
+    <img src="https://i.imgur.com/0s7Wwxy.png" alt="X-Bacon Sertanejo">
+    <h3>X-Bacon Sertanejo</h3>
+    <p>R$28,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <div class="card" data-nome="Cheddar Cabra" data-preco="22.00">
+    <img src="https://i.imgur.com/Fnzk7Fs.png" alt="Cheddar Cabra">
+    <h3>Cheddar Cabra</h3>
+    <p>R$22,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <div class="card" data-nome="X-Frango do Sertão" data-preco="24.00">
+    <img src="https://i.imgur.com/LKJ2XrH.png" alt="X-Frango do Sertão">
+    <h3>X-Frango do Sertão</h3>
+    <p>R$24,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <div class="card" data-nome="X-Calabresa Nordestina" data-preco="26.00">
+    <img src="https://i.imgur.com/RoVQ6hT.png" alt="X-Calabresa Nordestina">
+    <h3>X-Calabresa Nordestina</h3>
+    <p>R$26,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <div class="card" data-nome="X-Misto de Queijos" data-preco="23.00">
+    <img src="https://i.imgur.com/Prx1S5v.png" alt="X-Misto de Queijos">
+    <h3>X-Misto de Queijos</h3>
+    <p>R$23,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <div class="card" data-nome="X-Picanha do Nordeste" data-preco="30.00">
+    <img src="https://i.imgur.com/1M1dK7B.png" alt="X-Picanha do Nordeste">
+    <h3>X-Picanha do Nordeste</h3>
+    <p>R$30,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <!-- Bebidas -->
+  <div class="card" data-nome="Água Mineral" data-preco="5.00">
+    <img src="https://i.imgur.com/Gx5uA9s.png" alt="Água Mineral">
+    <h3>Água Mineral</h3>
+    <p>R$5,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+  <div class="card" data-nome="Refrigerante" data-preco="7.00">
+    <img src="https://i.imgur.com/4U2k6so.png" alt="Refrigerante">
+    <h3>Refrigerante</h3>
+    <p>R$7,00</p>
+    <button onclick="adicionarCarrinho(this)">Adicionar</button>
+  </div>
+</div>
+
+<div class="cart">
+  <span id="total">Total: R$0,00</span>
+  <button onclick="mostrarCheckout()">Finalizar Pedido</button>
+</div>
+
+<div id="checkout">
+  <h2>Informações do Cliente</h2>
+  <label>Nome:</label><input type="text" id="nome" required>
+  <label>Endereço:</label><input type="text" id="endereco" required>
+  <label>Telefone:</label><input type="tel" id="telefone" required>
+  <ul id="lista-pedido"></ul>
+  <p id="total-pedido">Total: R$0,00</p>
+  <button onclick="enviarPedido()">Enviar Pedido</button>
+</div>
+
+<script>
+let carrinho = [];
+
+function atualizarCarrinho() {
+  let total = carrinho.reduce((soma,item)=>soma+item.preco,0);
+  document.getElementById('total').innerText=`Total: R$${total.toFixed(2)}`;
+  localStorage.setItem('carrinho', JSON.stringify(carrinho));
+  localStorage.setItem('total', total.toFixed(2));
+}
+
+function adicionarCarrinho(botao){
+  let card=botao.parentElement;
+  let nome=card.getAttribute('data-nome');
+  let preco=parseFloat(card.getAttribute('data-preco'));
+  carrinho.push({nome,preco});
+  atualizarCarrinho();
+  botao.innerText="Adicionado!";
+  botao.style.transform="scale(1.1)";
+  setTimeout(()=>{
+    botao.innerText="Adicionar";
+    botao.style.transform="scale(1)";
+  },800);
+}
+
+function removerItem(index){
+  carrinho.splice(index,1);
+  atualizarCarrinho();
+  mostrarCheckout();
+}
+
+function mostrarCheckout(){
+  if(carrinho.length===0){ alert("Adicione algum item antes!"); return; }
+  document.getElementById('checkout').style.display="block";
+  let lista=document.getElementById('lista-pedido');
+  lista.innerHTML="";
+  carrinho.forEach((item,i)=>{
+    let li=document.createElement('li');
+    li.innerHTML=`${item.nome} - R$${item.preco.toFixed(2)} <button onclick="removerItem(${i})">❌</button>`;
+    lista.appendChild(li);
+  });
+  let total=localStorage.getItem('total')||0;
+  document.getElementById('total-pedido').innerText=`Total: R$${parseFloat(total).toFixed(2)}`;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+function enviarPedido(){
+  let nome=document.getElementById('nome').value;
+  let endereco=document.getElementById('endereco').value;
+  let telefone=document.getElementById('telefone').value;
+  if(!nome||!endereco||!telefone){ alert("Preencha todos os campos!"); return; }
+  let total=localStorage.getItem('total')||0;
+  let mensagem=`Pedido de ${nome}\nEndereço: ${endereco}\nTelefone: ${telefone}\n\nItens:\n`;
+  carrinho.forEach(item=>mensagem+=`${item.nome} - R$${item.preco.toFixed(2)}\n`);
+  mensagem+=`\nTotal: R$${parseFloat(total).toFixed(2)}`;
+  window.open('https://wa.me/559199999999?text='+encodeURIComponent(mensagem));
+}
+
+if(localStorage.getItem('carrinho')){
+  carrinho=JSON.parse(localStorage.getItem('carrinho'));
+  atualizarCarrinho();
+}
+</script>
+
+</body>
+</html>
